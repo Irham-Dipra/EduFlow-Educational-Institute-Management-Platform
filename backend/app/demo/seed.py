@@ -77,7 +77,7 @@ def seed(db):
             "fathers_name": f"{rnd.choice(FATHER)} {name.split()[1]}",
             "school": rnd.choice(SCHOOLS), "contact": "01" + str(rnd.choice([3, 5, 7, 8, 9])) + f"{rnd.randrange(10**8):08d}",
             "is_active": True,
-            "student_code": f"SP-{(today.year % 100):02d}{i + 1:04d}",
+            "student_code": f"EF-{(today.year % 100):02d}{i + 1:04d}",
         })
     students = db.insert_rows("student", students)
 
