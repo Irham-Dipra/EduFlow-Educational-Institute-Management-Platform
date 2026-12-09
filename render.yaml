@@ -20,4 +20,4 @@ services:
       - key: SUPABASE_KEY
         value: unused
       - key: ALLOWED_ORIGINS
-        value: https://eduflow-demo.vercel.app,http://localhost:4173
+        value: https://eduflow-demo-gamma.vercel.app,http://localhost:4173
