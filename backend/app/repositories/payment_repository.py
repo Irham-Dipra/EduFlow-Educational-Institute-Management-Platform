@@ -923,6 +923,50 @@ class PaymentRepository:
         set_cached_quick(result)
         return result
 
+    def get_program_finance_stats(self):
+        """Per-program finance summary: active students, revenue (this month and total) and dues."""
+        today = date.today()
+        curr_month_prefix = f"{today.year}-{today.month:02d}"
+
+        programs = supabase.table("program")\
+            .select("program_id, program_name, monthly_fee, is_active, batch(batch_name)")\
+            .order("program_id").execute().data or []
+        enrollments = supabase.table(self.enrollment_table)\
+            .select("enrollment_id, program_id, status").execute().data or []
+        payments = supabase.table(self.table)\
+            .select("enrollment_id, paid_amount, payment_date").execute().data or []
+
+        enrollment_program = {e["enrollment_id"]: e["program_id"] for e in enrollments}
+        stats = {}
+        for p in programs:
+            stats[p["program_id"]] = {
+                "program_id": p["program_id"],
+                "program_name": p["program_name"],
+                "batch_name": (p.get("batch") or {}).get("batch_name"),
+                "monthly_fee": p.get("monthly_fee"),
+                "is_active": p.get("is_active"),
+                "active_students": 0,
+                "revenue_this_month": 0.0,
+                "revenue_total": 0.0,
+                "total_due": 0.0,
+            }
+        for e in enrollments:
+            if e.get("status") == "Active" and e["program_id"] in stats:
+                stats[e["program_id"]]["active_students"] += 1
+        for pay in payments:
+            pid = enrollment_program.get(pay.get("enrollment_id"))
+            if pid not in stats:
+                continue
+            amount = float(pay.get("paid_amount") or 0)
+            stats[pid]["revenue_total"] += amount
+            if (pay.get("payment_date") or "").startswith(curr_month_prefix):
+                stats[pid]["revenue_this_month"] += amount
+        for row in self.get_due_breakdown_list().get("program_summary", []):
+            if row.get("program_id") in stats:
+                stats[row["program_id"]]["total_due"] += float(row.get("amount") or 0)
+
+        return list(stats.values())
+
     def get_finance_stats_dues(self):
         """Heavy due stats: total_due + due_this_month. Cached with longer TTL."""
         cached = get_cached_dues()
