@@ -1,4 +1,4 @@
-# 🎓 Coaching Management System
+# 🎓 EduFlow — Educational Institute Management Platform
 
 [![Python](https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB?logo=react&logoColor=white)](https://react.dev/)
@@ -9,12 +9,16 @@
 
 A full-stack, production-grade web application for managing student enrollments, fee payments, attendance tracking, and academic performance in a coaching institute or tutoring center environment.
 
+**In real use:** EduFlow runs the day-to-day operations of a coaching centre that teaches hundreds of students: enrollment, monthly fees and dues, exams and results, attendance and class scheduling.
+
+**🔗 Live demo: [eduflow-demo-gamma.vercel.app](https://eduflow-demo-gamma.vercel.app)**: no sign-in needed. It runs the same code on made-up sample data (124 students, 8 programs, six months of payments, exams and attendance), so you can click through every page and try any action.
+
 ---
 
 ## 📸 Screenshots
 
 | Dashboard | Finance | Programs |
-|-----------|---------|-----------------|
+|-----------|---------|----------|
 | ![Dashboard View](docs/dashboard.png) | ![Finance View](docs/finance.png) | ![Programs View](docs/programs.png) |
 
 ---
