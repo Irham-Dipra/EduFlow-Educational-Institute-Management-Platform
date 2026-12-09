@@ -1,10 +1,23 @@
+# Demo branch: the public demo backend. It serves made-up sample data from memory
+# (DEMO_MODE=1, see backend/app/core/fake_supabase.py) and needs no database.
 services:
   - type: web
-    name: science-point-backend
+    name: eduflow-demo-api
     runtime: python
+    plan: free
+    branch: demo
     rootDir: backend
     buildCommand: "pip install --no-cache-dir -r requirements.txt"
     startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.0
+      - key: DEMO_MODE
+        value: "1"
+      - key: SUPABASE_URL
+        value: http://unused.invalid
+      - key: SUPABASE_KEY
+        value: unused
+      - key: ALLOWED_ORIGINS
+        value: https://eduflow-demo.vercel.app,http://localhost:4173

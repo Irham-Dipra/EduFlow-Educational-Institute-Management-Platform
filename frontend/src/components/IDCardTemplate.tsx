@@ -1,5 +1,6 @@
 import React from 'react';
 import { User } from 'lucide-react';
+import { BRAND_NAME, BRAND_TAG } from '../demo/demo';
 
 interface IDCardProps {
     student: any;
@@ -20,8 +21,8 @@ const IDCardTemplate: React.FC<IDCardProps> = ({ student }) => {
                         <User size={20} />
                     </div>
                     <div>
-                        <h2 className="text-xs font-bold text-black uppercase tracking-wider">Science Point</h2>
-                        <p className="text-[9px] text-black font-bold uppercase">by Dr. Talha</p>
+                        <h2 className="text-xs font-bold text-black uppercase tracking-wider">{BRAND_NAME}</h2>
+                        <p className="text-[9px] text-black font-bold uppercase">{BRAND_TAG}</p>
                     </div>
                 </div>
 

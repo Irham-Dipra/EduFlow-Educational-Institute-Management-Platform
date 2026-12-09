@@ -1,9 +1,16 @@
 import React, { useState } from 'react';
 import { supabase } from '../supabaseClient';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Navigate } from 'react-router-dom';
+import { DEMO } from '../demo/demo';
 import { Mail, Lock, LogIn, ShieldCheck } from 'lucide-react';
+import { BRAND_NAME, BRAND_TAG } from '../demo/demo';
 
 const Login: React.FC = () => {
+    if (DEMO) return <Navigate to="/" replace />;
+    return <LoginForm />;
+};
+
+const LoginForm: React.FC = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
@@ -69,8 +76,8 @@ const Login: React.FC = () => {
                     <div className="w-16 h-16 bg-blue-500/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-blue-500/20">
                         <ShieldCheck className="text-blue-400" size={32} />
                     </div>
-                    <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400 mb-1">Science Point</h1>
-                    <p className="text-sm text-slate-500 font-semibold uppercase tracking-wider">by Dr. Talha</p>
+                    <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400 mb-1">{BRAND_NAME}</h1>
+                    <p className="text-sm text-slate-500 font-semibold uppercase tracking-wider">{BRAND_TAG}</p>
                     <p className="text-slate-400 mt-3 text-sm">Administrator Login</p>
                 </div>
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { BRAND_NAME, BRAND_TAG } from '../demo/demo';
 
 interface ReceiptProps {
     payment: any;
@@ -10,8 +11,8 @@ const ReceiptTemplate: React.FC<ReceiptProps> = ({ payment }) => {
             {/* Header */}
             <div className="flex justify-between items-start mb-2">
                 <div>
-                    <h1 className="text-lg font-bold text-black leading-tight">SCIENCE POINT</h1>
-                    <p className="text-xs font-bold text-black">by Dr. Talha</p>
+                    <h1 className="text-lg font-bold text-black leading-tight">{BRAND_NAME.toUpperCase()}</h1>
+                    <p className="text-xs font-bold text-black">{BRAND_TAG}</p>
                     <p className="text-[10px] text-black mt-0.5">Barishal Sadar,Barishal | 01797752306</p>
                 </div>
                 <div className="text-right">

@@ -2,6 +2,10 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import DemoGate from './demo/DemoGate'
+import { DEMO } from './demo/demo'
+
+if (DEMO) document.title = 'EduFlow Demo'
 
 // 1. Import React Query parts
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
@@ -22,7 +26,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     {/* 3. Wrap the App in the Provider */}
     <QueryClientProvider client={queryClient}>
-      <App />
+      {DEMO ? <DemoGate><App /></DemoGate> : <App />}
     </QueryClientProvider>
   </StrictMode>,
 )

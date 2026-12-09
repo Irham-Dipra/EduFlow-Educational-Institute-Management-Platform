@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { supabase } from '../supabaseClient';
+import { DEMO } from '../demo/demo';
 import type { Session, User } from '@supabase/supabase-js';
 
 type AuthContextType = {
@@ -16,15 +17,18 @@ type AuthContextType = {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const [session, setSession] = useState<Session | null>(null);
-    const [user, setUser] = useState<User | null>(null);
-    const [userName, setUserName] = useState<string | null>(null);
-    const [dbUserId, setDbUserId] = useState<number | null>(null);
-    const [roleId, setRoleId] = useState<number | null>(null);
-    const [userRole, setUserRole] = useState<string | null>(null);
-    const [loading, setLoading] = useState(true);
+    // Demo build: already signed in as an admin, no Supabase Auth involved.
+    const demoUser = DEMO ? ({ id: 'demo', email: 'demo@eduflow.app', user_metadata: { full_name: 'Demo Admin' } } as unknown as User) : null;
+    const [session, setSession] = useState<Session | null>(DEMO ? ({ user: demoUser } as unknown as Session) : null);
+    const [user, setUser] = useState<User | null>(demoUser);
+    const [userName, setUserName] = useState<string | null>(DEMO ? 'Demo Admin' : null);
+    const [dbUserId, setDbUserId] = useState<number | null>(DEMO ? 1 : null);
+    const [roleId, setRoleId] = useState<number | null>(DEMO ? 1 : null);
+    const [userRole, setUserRole] = useState<string | null>(DEMO ? 'admin' : null);
+    const [loading, setLoading] = useState(!DEMO);
 
     useEffect(() => {
+        if (DEMO) return;
         supabase.auth.getSession().then(({ data: { session } }) => {
             setSession(session);
             setUser(session?.user ?? null);
@@ -86,6 +90,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
 
     const signOut = async () => {
+        if (DEMO) return;
         await supabase.auth.signOut();
         clearProfile();
     };

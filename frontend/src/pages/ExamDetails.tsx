@@ -8,6 +8,7 @@ import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import UploadResultsModal from '../components/UploadResultsModal';
 import CreateExamModal from '../components/CreateExamModal';
+import { BRAND_NAME, BRAND_TAG } from '../demo/demo';
 
 const ExamDetails: React.FC = () => {
     const { id } = useParams<{ id: string }>();
@@ -359,7 +360,7 @@ const ExamDetails: React.FC = () => {
         doc.setFontSize(22);
         doc.setTextColor(41, 128, 185); // Blue
         doc.setFont("helvetica", "bold");
-        doc.text("Science Point by Dr. Talha", 105, 20, { align: "center" });
+        doc.text(`${BRAND_NAME} ${BRAND_TAG}`, 105, 20, { align: "center" });
 
         // Subtitle / Exam Name
         doc.setFontSize(16);

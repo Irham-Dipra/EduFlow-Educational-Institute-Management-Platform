@@ -19,11 +19,16 @@ key: str = os.environ.get("SUPABASE_KEY")
 
 # Increase timeout to prevent disconnects on large queries
 # timeout is in seconds
-supabase: Client = create_client(
-    url, 
-    key,
-    options=ClientOptions(postgrest_client_timeout=60)
-)
+if os.environ.get("DEMO_MODE") == "1":
+    # Public demo: an in-memory database with made-up sample data (app/core/fake_supabase.py).
+    from app.core.fake_supabase import create_demo_client
+    supabase = create_demo_client()
+else:
+    supabase: Client = create_client(
+        url,
+        key,
+        options=ClientOptions(postgrest_client_timeout=60)
+    )
 
 #1. Why use os.environ if we have a 
 #.env

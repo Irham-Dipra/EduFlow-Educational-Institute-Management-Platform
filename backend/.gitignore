@@ -25,3 +25,5 @@ coverage.xml
 
 # Environment Variables
 .env
+
+.venv-demo/
